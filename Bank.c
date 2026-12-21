@@ -1,9 +1,47 @@
 #include<stdio.h>
+
+struct Account{
+    long Accountnumber;
+    char date[15];
+    char name[50];
+    int pin;
+    float balance;
+};
+
+struct Account accounts[100];
+int count = 0;
+
+
+void createAccount(){
+    if(count >= 100){
+        printf("Bank is Full\n");
+    }
+    else{
+        printf("Account Name :");
+        scanf(" %[^\n]", accounts[count].name);
+
+        printf("Todays Date :Ex 01 01 2026 ");
+        scanf(" %14[^\n]", accounts[count].date);
+
+        printf("Create PIN :");
+        scanf("%d", &accounts[count].pin);
+
+        printf("Enter starting balance: ");
+        scanf("%f", &accounts[count].balance);
+
+        accounts[count].Accountnumber = 1001+count;
+        printf("Your Account Number :: %ld\n",accounts[count].Accountnumber);
+
+        count = count + 1;
+    }
+}
+
 int main(){
 long AccountNumber;
 int opstions;
 int amount;
 int pin;
+int found;
 
 printf("=====================================\n");
 printf("       Welcome To SIES GST Bank      \n");
@@ -19,11 +57,13 @@ printf("Please enter you Account Number: ");
 scanf("%ld",&AccountNumber);
 printf("\n");
 }else{
-    printf("Coming Soon\n");
-    return 0;
+    printf("========Create Account========\n");
+    createAccount();
+    AccountNumber = accounts[count - 1].Accountnumber;
     }
+
 do{
-printf("What you Need?\n");
+printf("=======What you Need========\n");
 printf("Deposit Money = 1\n");
 printf("Withdraw Money = 2\n");
 printf("Check Balance = 3\n");
@@ -69,7 +109,22 @@ case 4:
     printf("Pin: ");
     scanf("%d",&pin);
     printf("\n");
-    printf("Account Details\n");
+    found = 0;
+    for (int i = 0; i < count; i++) {
+        if (accounts[i].Accountnumber == AccountNumber) {
+            found = 1;
+            if (accounts[i].pin == pin) {
+    printf("Account No: %ld\n",AccountNumber);
+    printf("Opened on: %s\n", accounts[i].date);
+    printf("Account Holder: %s\n",accounts[i].name);
+    printf("Account Balance: %.2f\n",accounts[i].balance);
+            }else {
+                printf("Wrong PIN\n");
+            }
+        }
+    }if (found == 0) {
+        printf("Account not found\n");
+}
     printf("======THANKYOU======\n");
     break;
     
