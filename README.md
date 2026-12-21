@@ -6,6 +6,8 @@ A beginner project built in C to practice core programming concepts.
 - Welcome banner
 - Menu-driven interface using a do-while loop and switch
 - Deposit, withdraw, check balance, and account details screens (placeholders)
+- Account creation using structs
+- Display account details with PIN check
 
 ## Coming soon
 - Structs to store account data
@@ -21,3 +23,4 @@ gcc Bank.c -o bank
 
 ## Progress
 - Day 1: Menu and loop working
+- Day 2: Struct, create account, display details
