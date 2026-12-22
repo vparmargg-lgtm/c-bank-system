@@ -39,7 +39,7 @@ void createAccount(){
 int main(){
 long AccountNumber;
 int opstions;
-int amount;
+float amount;
 int pin;
 int found;
 
@@ -76,22 +76,62 @@ switch (opstions)
 case 1:
     printf("======Deposit Money======\n");
     printf("Please enter the Amount: ");
-    scanf("%d",&amount);
+    scanf("%f",&amount);
     printf("\n");
     printf("Pin: ");
     scanf("%d",&pin);
     printf("\n");
+    found = 0;
+    for (int i = 0; i < count; i++) {
+        if (accounts[i].Accountnumber == AccountNumber) {
+            found = 1;
+      if (accounts[i].pin == pin) {
+    if (amount <= 0) {
+        printf("Invalid amount\n");
+    } else {
+        accounts[i].balance = accounts[i].balance + amount;
+        printf("Account No: %ld\n", accounts[i].Accountnumber);
+        printf("New Account Balance: %.2f\n", accounts[i].balance);
+    }
+    } else {
+        printf("Wrong PIN\n");
+            }
+        }
+    }if (found == 0) 
+        printf("Account not found\n");
+
     printf("======THANKYOU======\n");
     break;
 
 case 2:
     printf("======Withdraw Money======\n");
     printf("Please enter the Amount: ");
-    scanf("%d",&amount);
+    scanf("%f",&amount);
     printf("\n");
     printf("Pin: ");
     scanf("%d",&pin);
     printf("\n");
+    found = 0;
+    for (int i = 0; i < count; i++) {
+        if (accounts[i].Accountnumber == AccountNumber) {
+            found = 1;
+      if (accounts[i].pin == pin) {
+    if (amount <= 0) {
+        printf("Invalid amount\n");
+    }else if(amount > accounts[i].balance) {
+        printf("Insufficient balance\n");
+    }else {
+        accounts[i].balance = accounts[i].balance - amount;
+        printf("Account No: %ld\n", accounts[i].Accountnumber);
+        printf("New Account Balance: %.2f\n", accounts[i].balance);
+    }
+    } else {
+        printf("Wrong PIN\n");
+            }
+        }
+    }if (found == 0) 
+        printf("Account not found\n");
+
     printf("======THANKYOU======\n");
     break;
 
@@ -100,7 +140,20 @@ case 3:
     printf("Pin: ");
     scanf("%d",&pin);
     printf("\n");
-    printf("balance\n");
+    found = 0;
+    for (int i = 0; i < count; i++) {
+        if (accounts[i].Accountnumber == AccountNumber) {
+            found = 1;
+            if (accounts[i].pin == pin) {
+    printf("Account No: %ld\n",accounts[i].Accountnumber);
+    printf("Account Balance: %.2f\n",accounts[i].balance);
+            }else {
+                printf("Wrong PIN\n");
+            }
+        }
+    }if (found == 0) 
+        printf("Account not found\n");
+
     printf("======THANKYOU======\n");
     break;
 
@@ -139,4 +192,5 @@ default:
 }while(opstions != 5);
 return 0;
 }
+
 
