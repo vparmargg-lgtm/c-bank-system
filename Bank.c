@@ -11,6 +11,26 @@ struct Account{
 struct Account accounts[100];
 int count = 0;
 
+void saveAccounts(){
+    FILE *fp = fopen("accounts.dat","wb");
+    if (fp == NULL){
+        printf("Error: could not save data\n");
+        return;
+    }
+    fwrite(&count, sizeof(int), 1, fp);
+    fwrite(accounts, sizeof(struct Account), count, fp);
+    fclose(fp);
+}
+
+void loadAccounts(){
+    FILE *fp = fopen("accounts.dat", "rb");
+    if(fp == NULL){
+        return;
+    }
+    fread(&count, sizeof(int), 1, fp);
+    fread(accounts, sizeof(struct Account), count, fp);
+    fclose(fp);
+}
 
 void createAccount(){
     if(count >= 100){
@@ -33,6 +53,7 @@ void createAccount(){
         printf("Your Account Number :: %ld\n",accounts[count].Accountnumber);
 
         count = count + 1;
+        saveAccounts();
     }
 }
 
@@ -42,6 +63,7 @@ int opstions;
 float amount;
 int pin;
 int found;
+loadAccounts();
 
 printf("=====================================\n");
 printf("       Welcome To SIES GST Bank      \n");
@@ -56,6 +78,17 @@ if(yesno == 'Y' || yesno == 'y'){
 printf("Please enter you Account Number: ");
 scanf("%ld",&AccountNumber);
 printf("\n");
+found =0;
+for(int i=0;i<count;i++){
+    if (accounts[i].Accountnumber == AccountNumber) {
+            found = 1;
+    }
+}
+if(found == 0){
+    printf("Account not found\n");
+        return 0;
+}
+
 }else{
     printf("========Create Account========\n");
     createAccount();
@@ -91,6 +124,7 @@ case 1:
     } else {
         accounts[i].balance = accounts[i].balance + amount;
         printf("Account No: %ld\n", accounts[i].Accountnumber);
+        saveAccounts();
         printf("New Account Balance: %.2f\n", accounts[i].balance);
     }
     } else {
@@ -122,6 +156,7 @@ case 2:
         printf("Insufficient balance\n");
     }else {
         accounts[i].balance = accounts[i].balance - amount;
+        saveAccounts();
         printf("Account No: %ld\n", accounts[i].Accountnumber);
         printf("New Account Balance: %.2f\n", accounts[i].balance);
     }
