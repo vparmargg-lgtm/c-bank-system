@@ -32,13 +32,14 @@ void loadAccounts(){
     fclose(fp);
 }
 
-void createAccount(){
+long createAccount(){
     if(count >= 100){
         printf("Bank is Full\n");
+        return -1;
     }
     else{
         printf("Account Name :");
-        scanf(" %[^\n]", accounts[count].name);
+        scanf(" %49[^\n]", accounts[count].name);
 
         printf("Todays Date :Ex 01 01 2026 ");
         scanf(" %14[^\n]", accounts[count].date);
@@ -54,6 +55,7 @@ void createAccount(){
 
         count = count + 1;
         saveAccounts();
+        return accounts[count-1].Accountnumber;
     }
 }
 
@@ -91,8 +93,10 @@ if(found == 0){
 
 }else{
     printf("========Create Account========\n");
-    createAccount();
-    AccountNumber = accounts[count - 1].Accountnumber;
+    AccountNumber = createAccount();
+    if(AccountNumber == -1){
+        return 0;
+        }
     }
 
 do{
